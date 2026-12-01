@@ -1,0 +1,26 @@
+{
+  "name": "pl_claims_parameterized_ingestion",
+  "properties": {
+    "parameters": {
+      "sourcePath": {"type": "String"},
+      "targetPath": {"type": "String"},
+      "fileName": {"type": "String"}
+    },
+    "activities": [
+      {
+        "name": "Copy_Source_To_Immutable_Bronze",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {"timeout": "0.12:00:00", "retry": 3, "retryIntervalInSeconds": 60, "secureOutput": true, "secureInput": true},
+        "typeProperties": {
+          "source": {"type": "DelimitedTextSource", "storeSettings": {"type": "AzureBlobFSReadSettings", "recursive": true, "enablePartitionDiscovery": false}},
+          "sink": {"type": "DelimitedTextSink", "storeSettings": {"type": "AzureBlobFSWriteSettings", "copyBehavior": "PreserveHierarchy"}},
+          "enableStaging": false
+        },
+        "inputs": [{"referenceName": "ds_parameterized_landing", "type": "DatasetReference", "parameters": {"path": {"value": "@pipeline().parameters.sourcePath", "type": "Expression"}, "fileName": {"value": "@pipeline().parameters.fileName", "type": "Expression"}}}],
+        "outputs": [{"referenceName": "ds_parameterized_bronze", "type": "DatasetReference", "parameters": {"path": {"value": "@pipeline().parameters.targetPath", "type": "Expression"}, "fileName": {"value": "@pipeline().parameters.fileName", "type": "Expression"}}}]
+      }
+    ],
+    "annotations": ["parameterized", "incremental-source-pattern", "claims-lakehouse"]
+  }
+}

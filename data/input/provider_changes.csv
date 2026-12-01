@@ -1,0 +1,5 @@
+provider_id,provider_name,specialty,effective_at,source_version
+P100,Northside Clinic,PRIMARY_CARE,2023-01-01,1
+P100,Northside Clinic,CARDIOLOGY,2025-01-01,2
+P200,Lakeside Medical,ORTHOPEDICS,2023-01-01,1
+P300,Metro Health,ONCOLOGY,2023-01-01,1
